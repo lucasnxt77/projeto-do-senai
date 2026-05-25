@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog SENAI - Mural Institucional</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-area">
+            <div class="logo-senai">SENAI</div>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+            <a href="#" class="nav-link active" data-category="todos">Início</a>
+            <a href="#" class="nav-link" data-category="Notícias">Notícias</a>
+            <a href="#" class="nav-link" data-category="Eventos">Eventos</a>
+            <a href="#" class="nav-link" data-category="Projetos">Projetos</a>
+        </nav>
+        <div class="header-actions">
+            <div class="user-profile-box" id="userProfileBox" onclick="openModal('loginModal')">
+                <img id="userAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" alt="Foto do Estudante">
+                <span id="userName">Entrar</span>
+            </div>
+            <button class="btn-cta" onclick="openModal('adminModal')"><i class="fa-solid fa-gear"></i> Painel</button>
+            <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="container main-layout">
+        
+        <aside class="sidebar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar no blog por texto, tag ou data..." oninput="handleSearch()">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="sidebar-categories">
+                <h3>Categorias Rápidas</h3>
+                <div class="mini-category-card" onclick="filterByCategory('Tecnologia')">
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=100&auto=format&fit=crop&q=60" alt="Tecnologia">
+                    <span>Tecnologia</span>
+                </div>
+                <div class="mini-category-card" onclick="filterByCategory('Inovação')">
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=100&auto=format&fit=crop&q=60" alt="Inovação">
+                    <span>Inovação</span>
+                </div>
+                <div class="mini-category-card" onclick="filterByCategory('Cursos')">
+                    <img src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?w=100&auto=format&fit=crop&q=60" alt="Cursos">
+                    <span>Cursos</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <section class="carousel-section" id="carouselContainer">
+                </section>
+
+            <section class="grid-section">
+                <div class="section-title">
+                    <h2 id="gridTitle"><i class="fa-solid fa-star"></i> Conteúdos em Destaque</h2>
+                </div>
+                <div class="cards-grid" id="postsGrid">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Área do Estudante</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Nome do Estudante</label>
+                    <input type="text" id="usernameInput" required>
+                </div>
+                <div class="form-group">
+                    <label>URL da Foto de Perfil</label>
+                    <input type="url" id="photoInput" placeholder="https://exemplo.com/foto.jpg">
+                </div>
+                <button type="submit" class="btn-submit">Salvar Perfil</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-content admin-box">
+            <span class="close-modal" onclick="closeModal('adminModal')">&times;</span>
+            <h2><i class="fa-solid fa-gears"></i> Painel de Publicação</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9rem; color: #666;">Adicione novos conteúdos ao mural do SENAI em tempo real.</p>
+            
+            <form id="addPostForm" onsubmit="handleCreatePost(event)">
+                <div class="form-group">
+                    <label>Título da Publicação</label>
+                    <input type="text" id="postTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Breve Descrição</label>
+                    <textarea id="postDesc" rows="3" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-family:inherit; resize:none;"></textarea>
+                </div>
+                <div class="grid-inputs" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="form-group">
+                        <label>Categoria</label>
+                        <select id="postCategory" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; background: white;">
+                            <option value="Notícias">Notícias</option>
+                            <option value="Eventos">Eventos</option>
+                            <option value="Projetos">Projetos</option>
+                            <option value="Inovação">Inovação</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Cursos">Cursos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Exibição</label>
+                        <select id="postType" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; background: white;">
+                            <option value="grid">Apenas no Grid Inferior</option>
+                            <option value="carousel">Destaque no Carrossel Superior</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>URL da Imagem de Capa</label>
+                    <input type="url" id="postImg" placeholder="https://images.unsplash.com/..." required>
+                </div>
+                <button type="submit" class="btn-submit" style="background-color: var(--laranja-acento);">Publicar Conteúdo</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
